@@ -1,0 +1,33 @@
+I'm still working on making it easier to add matrix transforms. At the moment they are too embedded in the code. Until then if your are keen to add new transforms you can do the following:
+
+All matrix transforms live in:
+
+rsemantic/lib/semantic/transform/*
+
+Add a new class for your transform here. It requires a single class method which is passed a matrix and it should return a matrix.  
+
+The matrix is a "Linalg::DMatrix":http://linalg.rubyforge.org/classes/Linalg/DMatrix.html object.
+
+It offers some nice builtin matrix transforms.
+
+So as an example adding a PLSA transform our class would look like this:
+
+<pre><code>
+module Semantic
+  module Transform
+    class PLSA
+
+      self.transform(matrix)
+        matrix
+      end      
+
+    end
+  end
+end
+</code></pre>
+
+And then to use the transform we pass the class name in as a symbol when creating the search object.
+
+<pre><code>
+search = Semantic::Search.new(documents, :transforms => [:PLSA])
+</code></pre>
