@@ -1,4 +1,4 @@
-h1.Rsemantic
+h1. Rsemantic
 
 A document vector search with flexible matrix transforms for Ruby. Currently supports: 
 
