@@ -40,10 +40,3 @@ rake example:lsa
 
 rake example:vector_space
 </code></pre>
-
-
-h2. Dependencies
-
-* linalg - "http://rubyforge.org/projects/linalg/":http://rubyforge.org/projects/linalg/
-** LAPACK
-*** Building on Mac OS X "http://www.commonmediainc.com/2008/03/24/building-lapack-and-rubys-linalg-on-mac-os-x/":http://www.commonmediainc.com/2008/03/24/building-lapack-and-rubys-linalg-on-mac-os-x
