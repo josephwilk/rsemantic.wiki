@@ -6,10 +6,6 @@ rsemantic/lib/semantic/transform/*
 
 Add a new class for your transform here. It requires a single class method which is passed a matrix and it should return a matrix.  
 
-The matrix is a "Linalg::DMatrix":http://linalg.rubyforge.org/classes/Linalg/DMatrix.html object.
-
-It offers some nice builtin matrix transforms.
-
 So as an example adding a PLSA transform our class would look like this:
 
 <pre><code>
