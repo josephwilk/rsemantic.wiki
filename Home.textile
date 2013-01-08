@@ -32,11 +32,11 @@ puts search.related(0)
 puts search.search(["cat"])
 ```
 
-I'm still working on making it easier to add matrix transforms. At the moment they are too embedded in the code. Until then if your are keen to add new transforms you can do the following:
+h2. Custom Matrix transforms
 
 All matrix transforms live in:
 
-rsemantic/lib/semantic/transform/*
+<pre><code>rsemantic/lib/semantic/transform/*</pre></code>
 
 Add a new class for your transform here. It requires a single class method which is passed a matrix and it should return a matrix.  
 
