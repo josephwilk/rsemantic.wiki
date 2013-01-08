@@ -1,8 +1,14 @@
-
-h2. Transforms Supported
+h2. Matrix Transforms Supported
 
 * Latent semantic analysis (LSA)
+```ruby
+search = Semantic::Search.new(documents, :transforms => [:LSA])
+```
+
 * Term frequency - inverse document frequency (TFIDF)
+```ruby
+search = Semantic::Search.new(documents, :transforms => [:TFIDF])
+```
 
 h2. Search Usage
 
@@ -14,11 +20,6 @@ documents = ["The cat in the hat disabled",
 
 #Log to stdout how the matrix gets built and transformed
 search = Semantic::Search.new(documents, :verbose => true)
-
-#We can pass different transforms to be performed. 
-#Currently only :LSA and :TFIDF. 
-#The order of transforms reflects the order they will be performed on the matrix
-search = Semantic::Search.new(documents, :transforms => [:LSA])
 
 #Defaults to performing :TFIDF and then :LSA
 search = Semantic::Search.new(documents)
