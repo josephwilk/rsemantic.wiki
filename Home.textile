@@ -10,28 +10,6 @@ search = Semantic::Search.new(documents, :transforms => [:LSA])
 search = Semantic::Search.new(documents, :transforms => [:TFIDF])
 ```
 
-h2. Search Usage
-
-```ruby
-documents = ["The cat in the hat disabled", 
-             "A cat is a fine pet ponies.", 
-             "Do and cats make good pets.",
-             "I haven't got a hat."]
-
-#Log to stdout how the matrix gets built and transformed
-search = Semantic::Search.new(documents, :verbose => true)
-
-#Defaults to performing :TFIDF and then :LSA
-search = Semantic::Search.new(documents)
-
-#Find documents that are related to documents[0] with a ranking for how related they are.
-puts search.related(0)
-
-#Search documents for the word cat. 
-#Returns a ranking for how relevant the matches where for each document.
-puts search.search(["cat"])
-```
-
 h2. Custom Matrix transforms
 
 All matrix transforms live in:
@@ -60,4 +38,26 @@ And then to use the transform we pass the class name in as a symbol when creatin
 
 ```ruby
 search = Semantic::Search.new(documents, :transforms => [:PLSA])
+```
+
+h2. Search Usage
+
+```ruby
+documents = ["The cat in the hat disabled", 
+             "A cat is a fine pet ponies.", 
+             "Do and cats make good pets.",
+             "I haven't got a hat."]
+
+#Log to stdout how the matrix gets built and transformed
+search = Semantic::Search.new(documents, :verbose => true)
+
+#Defaults to performing :TFIDF and then :LSA
+search = Semantic::Search.new(documents)
+
+#Find documents that are related to documents[0] with a ranking for how related they are.
+puts search.related(0)
+
+#Search documents for the word cat. 
+#Returns a ranking for how relevant the matches where for each document.
+puts search.search(["cat"])
 ```
