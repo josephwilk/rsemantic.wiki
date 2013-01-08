@@ -7,7 +7,7 @@ A document vector search with flexible matrix transforms for Ruby. Currently sup
 
 h2. Usage
 
-<pre><code>
+```ruby
 documents = ["The cat in the hat disabled", 
              "A cat is a fine pet ponies.", 
              "Do and cats make good pets.",
@@ -30,4 +30,4 @@ puts search.related(0)
 #Search documents for the word cat. 
 #Returns a ranking for how relevant the matches where for each document.
 puts search.search(["cat"])
-</code></pre>
+```
