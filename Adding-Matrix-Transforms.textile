@@ -8,7 +8,7 @@ Add a new class for your transform here. It requires a single class method which
 
 So as an example adding a PLSA transform our class would look like this:
 
-<pre><code>
+```ruby
 module Semantic
   module Transform
     class PLSA
@@ -20,10 +20,10 @@ module Semantic
     end
   end
 end
-</code></pre>
+```
 
 And then to use the transform we pass the class name in as a symbol when creating the search object.
 
-<pre><code>
+```ruby
 search = Semantic::Search.new(documents, :transforms => [:PLSA])
-</code></pre>
+```
