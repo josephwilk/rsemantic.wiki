@@ -1,11 +1,10 @@
-h1. Rsemantic
 
-A document vector search with flexible matrix transforms for Ruby. Currently supports: 
+h2. Transforms Supported
 
-* Latent semantic analysis
-* Term frequency - inverse document frequency
+* Latent semantic analysis (LSA)
+* Term frequency - inverse document frequency (TFIDF)
 
-h2. Usage
+h2. Search Usage
 
 ```ruby
 documents = ["The cat in the hat disabled", 
