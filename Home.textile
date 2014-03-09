@@ -25,7 +25,7 @@ module Semantic
   module Transform
     class PLSA
 
-      self.transform(matrix)
+      def self.transform(matrix)
         matrix
       end      
 
