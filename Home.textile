@@ -2,12 +2,12 @@ h2. Matrix Transforms Supported
 
 * Latent semantic analysis (LSA)
 ```ruby
-search = Semantic::Search.new(documents, :transforms => [:LSA])
+search = RSemantic::Search.new(documents, :transforms => [:LSA])
 ```
 
 * Term frequency - inverse document frequency (TFIDF)
 ```ruby
-search = Semantic::Search.new(documents, :transforms => [:TFIDF])
+search = RSemantic::Search.new(documents, :transforms => [:TFIDF])
 ```
 
 h2. Custom Matrix transforms
@@ -21,7 +21,7 @@ Add a new class for your transform here. It requires a single class method which
 So as an example adding a PLSA transform our class would look like this:
 
 ```ruby
-module Semantic
+module RSemantic
   module Transform
     class PLSA
 
@@ -37,7 +37,7 @@ end
 And then to use the transform we pass the class name in as a symbol when creating the search object.
 
 ```ruby
-search = Semantic::Search.new(documents, :transforms => [:PLSA])
+search = RSemantic::Search.new(documents, :transforms => [:PLSA])
 ```
 
 h2. Search Usage
@@ -49,10 +49,10 @@ documents = ["The cat in the hat disabled",
              "I haven't got a hat."]
 
 #Log to stdout how the matrix gets built and transformed
-search = Semantic::Search.new(documents, :verbose => true)
+search = RSemantic::Search.new(documents, :verbose => true)
 
 #Defaults to performing :TFIDF and then :LSA
-search = Semantic::Search.new(documents)
+search = RSemantic::Search.new(documents)
 
 #Find documents that are related to documents[0] with a ranking for how related they are.
 puts search.related(0)
